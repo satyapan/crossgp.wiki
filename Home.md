@@ -172,7 +172,7 @@ Arguments
 ---
 
 #### Step 4: Get cylindrical power spectrum
-```python
+```
 sampler.get_ps2d(ps_gen, pred_name, coh=True, kind='dist', discard=None, n_pick=100, subtract_from=None, combine=False)
 ```
 
