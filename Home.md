@@ -52,7 +52,11 @@ Arguments
 ```
 sampler.run_sampler(initial_position, nwalkers=50, nsteps=50, discard=10)
 ```
-
+Arguments  
+- initial_position (list): List of initial values of hyperparameters that are optimized  
+- nwalkers (int): Number of walkers  
+- nsteps (int): Number of MCMC steps  
+- discard (int): Number of steps to discard from the end  
 ---
 
 ### SharedDiagSampler
@@ -73,7 +77,11 @@ Arguments
 ```
 sampler.run_sampler(initial_position, nwalkers=50, nsteps=50, discard=10)
 ```
-
+Arguments  
+- initial_position (list): List of initial values of hyperparameters that are optimized  
+- nwalkers (int): Number of walkers  
+- nsteps (int): Number of MCMC steps  
+- discard (int): Number of steps to discard from the end  
 ---
 
 ### SharedSampler
@@ -95,7 +103,11 @@ Arguments
 ```
 sampler.run_sampler(initial_position, nwalkers=50, nsteps=50, discard=10)
 ```
-
+Arguments  
+- initial_position (list): List of initial values of hyperparameters that are optimized  
+- nwalkers (int): Number of walkers  
+- nsteps (int): Number of MCMC steps  
+- discard (int): Number of steps to discard from the end  
 ---
 
 # Viscube sampler
@@ -139,7 +151,7 @@ sampler.get_ps3d(ps_gen, kbins, pred_name, coh=True, kind='dist', discard=None, 
 Arguments  
 - ps_gen (ps_eor.pspec.PowerSpectraCart): Power spectrum generator object from ps_eor.  
 - kbins (list): List of k bin edges.  
-- pred_name (list): If coh=True or False, provide a single list of kernel names. If coh='mixed', provide a list of two lists: [[coherent],[incoherent]]  
+- pred_name (list): If coh=True or False, provide a single list of kernel names. If coh='mixed', provide a list of two lists: coherent and incoherent
 - coh (bool or str): If the pred_name is - completely coherent: coh=True, completely incoherent: coh=False, contains coherent and incoherent parts: coh='mixed'  
 - kind (str): Sampling method of visibility cubes. Two options - 'dist': Sample from predicitve distribution at MAP hyperparameter estimate; 'hyp': Sample from full hyperparameter posterior distribution.  
 - n_pick (int): Number of visibility cubes to sample.  
@@ -156,7 +168,7 @@ sampler.get_ps2d(ps_gen, pred_name, coh=True, kind='dist', discard=None, n_pick=
 ```
 Arguments  
 - ps_gen (ps_eor.pspec.PowerSpectraCart): Power spectrum generator object from ps_eor.  
-- pred_name (list): If coh=True or False, provide a single list of kernel names. If coh='mixed', provide a list of two lists: [[coherent],[incoherent]]  
+- pred_name (list): If coh=True or False, provide a single list of kernel names. If coh='mixed', provide a list of two lists: coherent and incoherent
 - coh (bool or str): If the pred_name is - completely coherent: coh=True, completely incoherent: coh=False, contains coherent and incoherent parts: coh='mixed'  
 - kind (str): Sampling method of visibility cubes. Two options - 'dist': Sample from predicitve distribution at MAP hyperparameter estimate; 'hyp': Sample from full hyperparameter posterior distribution.  
 - discard (int): Number of burn-in steps to discard from MCMC samples.  
