@@ -1,5 +1,5 @@
 
-# General sampler
+# General GPR
 
 ### Import module
 ```
@@ -110,7 +110,7 @@ Arguments
 - discard (int): Number of steps to discard from the end  
 ---
 
-# Viscube sampler
+# GPR on visibility cube
 
 ### Import module
 ```
