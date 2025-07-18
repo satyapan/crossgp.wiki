@@ -70,31 +70,7 @@ Arguments
 ```
 from crossgp import *
 ```
----
 
-### SharedDiagSampler
-
-#### Step 1: Initialize
-```
-sampler = SharedDiagSampler(freqs, Y_all, kerns, noise_var, param_names, prior_bounds)
-```
-Arguments  
-- freqs (list): List of frequencies (can be any domain)  
-- Y_all (array): Multiple realizations of input signal are stacked horizontally forming each data set. Two such data sets are vertically stacked to form Y_all.  
-- kerns (list): List of two kernels, for the two datasets  
-- noise_var (float): The noise variance  
-- param_names (list): List of strings containing the linked hyperparameters that are optimized  
-- prior_bounds (list): List of tuples containing the linked uniform prior bounds    
-
-#### Step 2: Run sampler
-```
-sampler.run_sampler(initial_position, nwalkers=50, nsteps=50, discard=10)
-```
-Arguments  
-- initial_position (list): List of initial values of hyperparameters that are optimized  
-- nwalkers (int): Number of walkers  
-- nsteps (int): Number of MCMC steps  
-- discard (int): Number of steps to discard from the end  
 ---
 
 ### SharedSampler
@@ -121,6 +97,32 @@ Arguments
 - nwalkers (int): Number of walkers  
 - nsteps (int): Number of MCMC steps  
 - discard (int): Number of steps to discard from the end
+
+---
+
+### SharedDiagSampler
+
+#### Step 1: Initialize
+```
+sampler = SharedDiagSampler(freqs, Y_all, kerns, noise_var, param_names, prior_bounds)
+```
+Arguments  
+- freqs (list): List of frequencies (can be any domain)  
+- Y_all (array): Multiple realizations of input signal are stacked horizontally forming each data set. Two such data sets are vertically stacked to form Y_all.  
+- kerns (list): List of two kernels, for the two datasets  
+- noise_var (float): The noise variance  
+- param_names (list): List of strings containing the linked hyperparameters that are optimized  
+- prior_bounds (list): List of tuples containing the linked uniform prior bounds    
+
+#### Step 2: Run sampler
+```
+sampler.run_sampler(initial_position, nwalkers=50, nsteps=50, discard=10)
+```
+Arguments  
+- initial_position (list): List of initial values of hyperparameters that are optimized  
+- nwalkers (int): Number of walkers  
+- nsteps (int): Number of MCMC steps  
+- discard (int): Number of steps to discard from the end  
 
 ---
 
