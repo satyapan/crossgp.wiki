@@ -70,58 +70,6 @@ Arguments
 ```
 from crossgp import *
 ```
-
----
-
-### GPHyperparameterSampler
-
-#### Step 1: Initialize
-```
-sampler = GPHyperparameterSampler(freqs, Y_all, kernel, noise_variance, param_names, prior_bounds)
-```
-Arguments  
-- freqs (list): List of frequencies (can be any domain)  
-- Y_all (array): Multiple realizations of input signal, stacked horizontally  
-- kernel (GPy.kern): The GP kernel  
-- noise_variance (float): The noise variance  
-- param_names (list): List of strings containing the hyperparameters that are optimized  
-- prior_bounds (list): List of tuples containing uniform prior bounds    
-
-#### Step 2: Run sampler
-```
-sampler.run_sampler(initial_position, nwalkers=50, nsteps=50, discard=10)
-```
-Arguments  
-- initial_position (list): List of initial values of hyperparameters that are optimized  
-- nwalkers (int): Number of walkers  
-- nsteps (int): Number of MCMC steps  
-- discard (int): Number of steps to discard from the end  
-
----
-
-### DiagSampler
-
-#### Step 1: Initialize
-```
-sampler = DiagSampler(freqs, Y_all, kerns, noise_var, param_names, prior_bounds)
-```
-Arguments  
-- freqs (list): List of frequencies (can be any domain)  
-- Y_all (array): Multiple realizations of input signal are stacked horizontally forming each data set. Two such data sets are vertically stacked to form Y_all.  
-- kerns (list): List of two kernels, for the two datasets  
-- noise_var (float): The noise variance  
-- param_names (list): List of two lists, for first and second data set. Each list contains strings with names of the hyperparameters that are optimized  
-- prior_bounds (list): List of tuples containing uniform prior bounds    
-
-#### Step 2: Run sampler
-```
-sampler.run_sampler(initial_position, nwalkers=50, nsteps=50, discard=10)
-```
-Arguments  
-- initial_position (list): List of initial values of hyperparameters that are optimized  
-- nwalkers (int): Number of walkers  
-- nsteps (int): Number of MCMC steps  
-- discard (int): Number of steps to discard from the end  
 ---
 
 ### SharedDiagSampler
@@ -163,6 +111,58 @@ Arguments
 - param_names (list): List of two lists, containing hyperparameter names that are optimized. First list is for coherent and second for incoherent kernel.  
 - prior_bounds (list): List of GPy.prior objects, one for each hyperparameter that is optimized, in order: coherent first, incoherent next.  
 - diag (bool): If True, cross covariances are not used.  
+
+#### Step 2: Run sampler
+```
+sampler.run_sampler(initial_position, nwalkers=50, nsteps=50, discard=10)
+```
+Arguments  
+- initial_position (list): List of initial values of hyperparameters that are optimized  
+- nwalkers (int): Number of walkers  
+- nsteps (int): Number of MCMC steps  
+- discard (int): Number of steps to discard from the end
+
+---
+
+### DiagSampler
+
+#### Step 1: Initialize
+```
+sampler = DiagSampler(freqs, Y_all, kerns, noise_var, param_names, prior_bounds)
+```
+Arguments  
+- freqs (list): List of frequencies (can be any domain)  
+- Y_all (array): Multiple realizations of input signal are stacked horizontally forming each data set. Two such data sets are vertically stacked to form Y_all.  
+- kerns (list): List of two kernels, for the two datasets  
+- noise_var (float): The noise variance  
+- param_names (list): List of two lists, for first and second data set. Each list contains strings with names of the hyperparameters that are optimized  
+- prior_bounds (list): List of tuples containing uniform prior bounds    
+
+#### Step 2: Run sampler
+```
+sampler.run_sampler(initial_position, nwalkers=50, nsteps=50, discard=10)
+```
+Arguments  
+- initial_position (list): List of initial values of hyperparameters that are optimized  
+- nwalkers (int): Number of walkers  
+- nsteps (int): Number of MCMC steps  
+- discard (int): Number of steps to discard from the end  
+
+---
+
+### GPHyperparameterSampler
+
+#### Step 1: Initialize
+```
+sampler = GPHyperparameterSampler(freqs, Y_all, kernel, noise_variance, param_names, prior_bounds)
+```
+Arguments  
+- freqs (list): List of frequencies (can be any domain)  
+- Y_all (array): Multiple realizations of input signal, stacked horizontally  
+- kernel (GPy.kern): The GP kernel  
+- noise_variance (float): The noise variance  
+- param_names (list): List of strings containing the hyperparameters that are optimized  
+- prior_bounds (list): List of tuples containing uniform prior bounds    
 
 #### Step 2: Run sampler
 ```
