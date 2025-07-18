@@ -4,9 +4,6 @@
 ```
 from crossgp import *
 ```
-
----
-
 ### SharedVisSampler
 
 #### Step 1: Initialize
