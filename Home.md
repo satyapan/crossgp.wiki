@@ -25,14 +25,14 @@ Arguments
 
 #### Step 2: Run sampler
 ```
-sampler.run_sampler(nwalkers=50, nsteps=200, discard=100, emcee_moves='kde', ncores)
+sampler.run_sampler(nwalkers=50, nsteps=200, discard=100, emcee_moves='kde', ncores=1)
 ```
 Arguments  
 - nwalkers (int): Number of walkers  
 - nsteps (int): Number of MCMC steps  
 - discard (int): Number of steps to discard from the end.  
 - emcee_moves (str): The moves algorithm to use in EnsembleSampler. Two options: 'stretch' and 'kde'.  
-- ncores (int): The number of cpu cores to parallelize over (default: 12, option: 'max' uses maximum available cores)
+- ncores (int): The number of cpu cores to parallelize over ('max' uses the maximum available cores)
 ---
 
 #### Step 3: Get spherical power spectrum
