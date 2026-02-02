@@ -11,7 +11,7 @@ Perform cross-GPR using separate kernels for different uv annuli, connected usin
 
 #### Step 1: Initialize
 ```
-sampler = BaselineSampler(data_nights, kerns, noise_nights, param_names, wedge_idx, prior_bounds, umin, umax, uv_bins_du)
+sampler = BaselineSampler(data_nights, kerns, noise_nights, param_names, prior_bounds, umin, umax, uv_bins_du)
 ```
 Arguments  
 - data_nights (list): List of two ps_eor.datacube.CartDataCube objects, corresponding to first and second night data cubes.  
