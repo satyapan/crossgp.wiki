@@ -5,7 +5,7 @@
 from crossgp import *
 ```
 
-### BaselinSampler (v0.1.2)
+### BaselinSampler (v0.1.3)
 
 Perform cross-GPR using separate kernels for different uv annuli, connected using wedge_parametrization.
 
