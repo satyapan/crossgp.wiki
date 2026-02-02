@@ -5,7 +5,7 @@
 from crossgp import *
 ```
 
-### BaselinSampler (v0.1.3)
+### BaselineSampler (v0.1.3)
 
 Perform cross-GPR using separate kernels for different uv annuli, connected using wedge_parametrization.
 
@@ -17,7 +17,7 @@ Arguments
 - data_nights (list): List of two ps_eor.datacube.CartDataCube objects, corresponding to first and second night data cubes.  
 - kerns (list): List of two GPy.kern objects, for coherent and incoherent parts.  
 - noise_nights (list): List of two ps_eor.datacube.CartDataCube objects, corresponding to first and second night noise cubes.  
-- param_names (list): List of two lists, containing hyperparameter names that are optimized. First list is for coherent part and second for incoherent part. If you want wedge parametrization for 'name.lengthscale', replace it by the pair 'name.angle', 'name.delay_buffer'
+- param_names (list): List of two lists, containing hyperparameter names (e.g. 'name.lengthscale') that are optimized. First list is for coherent part and second for incoherent part. If either sublist has only one component, the hyperparameter names should be specified without the preceeding kernel name (e.g. 'lengthscale'). If you want wedge parametrization for 'name.lengthscale', replace it by the pair 'name.angle', 'name.delay_buffer'
 - prior_bounds (list): List of priors OR floats (fixed values). Must have length len(param_names_flat) or len(param_names_flat)+1. If +1, the last element corresponds to noise_alpha (float=fixed, prior=sampled). 
 - umin (float): Minimum uv
 - umax (float): Maximum uv
