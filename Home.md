@@ -11,7 +11,7 @@ Perform cross-GPR using separate kernels for different uv annuli, connected usin
 
 #### Step 1: Initialize
 ```
-sampler = BaselineSampler(data_nights, kerns, noise_nights, param_names, prior_bounds, umin, umax, uv_bins_du)
+sampler = BaselineSampler(data_nights, kerns, noise_nights, param_names, prior_bounds, umin, umax, uv_bins_du, k_eor=None, bl_noise=True)
 ```
 Arguments  
 - data_nights (list): List of two ps_eor.datacube.CartDataCube objects, corresponding to first and second night data cubes.  
@@ -22,6 +22,8 @@ Arguments
 - umin (float): Minimum uv
 - umax (float): Maximum uv
 - uv_bins_du (float): uv bin spacing for which separate kernels are used
+- k_eor (ml_gpr.VAEKernTorch): The VAE kernel used to generate the EoR covariance.
+- bl_noise (bool): Use different noise variances for the different baseline groups.
 
 #### Step 2: Run sampler
 ```
