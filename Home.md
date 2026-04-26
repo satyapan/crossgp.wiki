@@ -12,7 +12,7 @@ from crossgp import *
 Perform cross-GPR using separate kernels for different uv annuli, connected using wedge_parametrization. Optionally specify scaling factor rho connecting specific coherent and incoherent components
 
 ```
-sampler = BaselineSampler(data_nights, kerns, noise_nights, param_names, prior_bounds, umin, umax, uv_bins_du, k_eor=None, bl_noise=True)
+sampler = SharedBaselineSampler(data_nights, kerns, noise_nights, prior_bounds, umin, umax, uv_bins_du, k_eor=None, bl_noise=True)
 ```
 Arguments  
 - data_nights (list): List of two ps_eor.datacube.CartDataCube objects, corresponding to first and second night data cubes.  
