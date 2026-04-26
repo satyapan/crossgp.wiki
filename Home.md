@@ -9,7 +9,7 @@ from crossgp import *
 
 #### SharedBaselineSampler (v0.1.5)
 
-Perform cross-GPR using separate kernels for different uv annuli, connected using wedge_parametrization. Optionally specify scaling factor rho connecting specific coherent an incoherent components
+Perform cross-GPR using separate kernels for different uv annuli, connected using wedge_parametrization. Optionally specify scaling factor rho connecting specific coherent and incoherent components
 
 ```
 sampler = BaselineSampler(data_nights, kerns, noise_nights, param_names, prior_bounds, umin, umax, uv_bins_du, k_eor=None, bl_noise=True)
@@ -19,7 +19,7 @@ Arguments
 - kerns (list): List of two GPy.kern objects, for coherent and incoherent parts.  
 - noise_nights (list): List of two ps_eor.datacube.CartDataCube objects, corresponding to first and second night noise cubes.  
 - param_names (list): List of two lists, containing hyperparameter names (e.g. 'name.lengthscale') that are optimized. First list is for coherent part and second for incoherent part. 
-- prior_bounds (list): List of three dicts: [coh_dict, inc_dict] plus an optional noise_alpha dict. coh_dict maps coherent param names to priors, inc_dict maps incoherent param names to priors. Priors can be GPy prior objects or floats (fixed values). If a variance parameter has a corresponding '.rho' parameter in the coherent dict, it will treat that variance as the total variance and sample the '.rho' parameter as the fraction of variance that is coherent (the rest being incoherent). If either coherent or incoherent kernels has only one component, the hyperparameter names should be specified without the preceeding kernel name (e.g. 'lengthscale'). If you want wedge parametrization for 'name.lengthscale', replace it by the pair 'name.angle', 'name.delay_buffer'. An optional third dict {'noise_alpha': prior} enables sampling of the noise scaling parameter.
+- prior_bounds (list): List of two dicts: [coh_dict, inc_dict] plus an optional noise_alpha dict. coh_dict maps coherent param names to priors, inc_dict maps incoherent param names to priors. Priors can be GPy prior objects or floats (fixed values). If a variance parameter has a corresponding '.rho' parameter in the coherent dict, it will treat that variance as the total variance and sample the '.rho' parameter as the fraction of variance that is coherent (the rest being incoherent). There should be a corresponding incoherent component in the incoherent kernel with the name 'componentname_inc'. If either coherent or incoherent kernels has only one component, the hyperparameter names should be specified without the preceeding kernel name (e.g. 'lengthscale'). If you want wedge parametrization for 'name.lengthscale', replace it by the pair 'name.angle', 'name.delay_buffer'. An optional third dict {'noise_alpha': prior} enables sampling of the noise scaling parameter.
 - umin (float): Minimum uv
 - umax (float): Maximum uv
 - uv_bins_du (float): uv bin spacing for which separate kernels are used
@@ -39,7 +39,7 @@ Arguments
 - kerns (list): List of two GPy.kern objects, for coherent and incoherent parts.  
 - noise_nights (list): List of two ps_eor.datacube.CartDataCube objects, corresponding to first and second night noise cubes.  
 - param_names (list): List of two lists, containing hyperparameter names (e.g. 'name.lengthscale') that are optimized. First list is for coherent part and second for incoherent part. 
-- prior_bounds (list): List of three dicts: [coh_dict, inc_dict] plus an optional noise_alpha dict. coh_dict maps coherent param names to priors, inc_dict maps incoherent param names to priors. Priors can be GPy prior objects or floats (fixed values). If either coherent or incoherent kernels has only one component, the hyperparameter names should be specified without the preceeding kernel name (e.g. 'lengthscale'). If you want wedge parametrization for 'name.lengthscale', replace it by the pair 'name.angle', 'name.delay_buffer'. An optional third dict {'noise_alpha': prior} enables sampling of the noise scaling parameter.
+- prior_bounds (list): List of two dicts: [coh_dict, inc_dict] plus an optional noise_alpha dict. coh_dict maps coherent param names to priors, inc_dict maps incoherent param names to priors. Priors can be GPy prior objects or floats (fixed values). If either coherent or incoherent kernels has only one component, the hyperparameter names should be specified without the preceeding kernel name (e.g. 'lengthscale'). If you want wedge parametrization for 'name.lengthscale', replace it by the pair 'name.angle', 'name.delay_buffer'. An optional third dict {'noise_alpha': prior} enables sampling of the noise scaling parameter.
 - umin (float): Minimum uv
 - umax (float): Maximum uv
 - uv_bins_du (float): uv bin spacing for which separate kernels are used
